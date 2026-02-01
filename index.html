@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raspberry & Peach Forever</title>
+    <style>
+        :root {
+            --raspberry: #d63384;
+            --peach: #ff9a9e;
+        }
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--peach) 0%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+        /* The White Card UI/UX */
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            position: relative;
+            width: 320px;
+            z-index: 10;
+        }
+        .main-gif { width: 200px; border-radius: 15px; margin-bottom: 20px; }
+        h1 { color: var(--raspberry); font-size: 24px; margin-bottom: 30px; }
+        
+        /* Button Styles */
+        .btn-wrapper { display: flex; justify-content: center; gap: 20px; height: 50px; }
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease-out;
+        }
+        #yesBtn { background: var(--raspberry); color: white; }
+        #noBtn { background: #f8f9fa; color: #333; position: absolute; }
+
+        /* HEART ANIMATION - The "Rotating to Center" Effect */
+        #heart-transition {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotate(0deg);
+            font-size: 100px;
+            z-index: 100;
+            display: none;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes heartSpin {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); }
+            50% { transform: translate(-50%, -50%) scale(5) rotate(180deg); }
+            100% { transform: translate(-50%, -50%) scale(10) rotate(360deg); opacity: 0; }
+        }
+        .heart-active {
+            display: block !important;
+            animation: heartSpin 1s forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-transition">❤️</div>
+
+    <div class="container" id="card">
+        <img id="mainImage" class="main-gif" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHYxc2x5Z3ZueXJmZzRreHlsbXByN2d4ZzVqbm9pZHF4ZzVqbm9pZHF4ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif">
+        <h1 id="question">Do you love me?</h1>
+        <div class="btn-wrapper">
+            <button class="btn" id="yesBtn" onclick="startTransition()">Yes</button>
+            <button class="btn" id="noBtn" onmouseover="dodge()" ontouchstart="dodge()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function dodge() {
+            const card = document.getElementById('card');
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (card.offsetWidth - noBtn.offsetWidth);
+            const y = Math.random() * (card.offsetHeight - noBtn.offsetHeight);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function startTransition() {
+            // 1. Show the rotating heart
+            const heart = document.getElementById('heart-transition');
+            heart.classList.add('heart-active');
+
+            // 2. Wait for heart animation to cover screen, then change content
+            setTimeout(() => {
+                document.getElementById('question').innerHTML = "I knew it! ❤️";
+                // Two Teddy Bears hugging/cute GIF
+                document.getElementById('mainImage').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpndW1yZHF4ZzVqbm9pZHF4ZzVqbm9pZHF4ZzVqbm9pZHF4ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiMKdJ/giphy.gif";
+                document.querySelector('.btn-wrapper').style.display = 'none';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
